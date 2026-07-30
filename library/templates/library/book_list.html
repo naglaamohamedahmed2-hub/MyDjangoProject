@@ -1,0 +1,20 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Book List{% endblock %}
+
+{% block content %}
+<h2>All Book</h2>
+<a href="{% url 'add_book' %}">+ Add New Book</a>
+<hr>
+
+{% for book in books %}
+    <div class="book-item">
+        <h3>{{ book.title }} - <small>{{ book.author }}</small></h3>
+        <p>{{ book.description|truncatewords:5 }}</p>
+        <small>Added on: {{ book.published_date|date:"d M Y" }}</small>
+    </div>
+{% empty %}
+    <p>No books available yet.</p>
+{% endfor %}
+
+{% endblock %}

@@ -16,10 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from home.views import index, dynamic_hello
+# from home.views import index, dynamic_hello
+from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', index),  
-    path('<str:name>/', dynamic_hello),  
+    # path('', index),  
+    # path('<str:name>/', dynamic_hello),  
+    path('library/', include('library.urls')),
 ]
 
